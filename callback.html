@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Connecting… · ShopOps Drafts</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<h1>Connecting to ShopOps…</h1>
+<p class="muted">TikTok sign-in finished. Sending you back to ShopOps on this computer.</p>
+<p id="manual" hidden>If nothing happens, make sure ShopOps is running, then <a id="link" href="#">continue to ShopOps</a>.</p>
+</main>
+<script>
+  // TikTok redirects here with ?code=…&state=… (or ?error=…). Pass the query straight to ShopOps on this
+  // computer; nothing is stored or sent anywhere else. ShopOps exchanges the code with this page's URL as
+  // the redirect_uri, which must match the one registered on the TikTok app.
+  var target = "http://localhost:3000/api/tiktok/callback" + window.location.search;
+  document.getElementById("link").href = target;
+  document.getElementById("manual").hidden = false;
+  window.location.replace(target);
+</script>
+</body>
+</html>
